@@ -1,0 +1,27 @@
+{
+  "run_id": "runM1PT-07-T2",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 2 line(s) added",
+  "intent": "Phase 4 M1B-F batch PT: TEX_SHARE on, against this batch's own controls.",
+  "batch": "M1 batch PT",
+  "batch_position": 7,
+  "rules_sha1_12": "7e79a449601f",
+  "arm": {
+    "name": "M1PT-t",
+    "unit": "TEX_SHARE",
+    "lines_removed": [],
+    "lines_added": [
+      "EDEN_UP_TEX_SHARE=1",
+      "EDEN_UP_TEX_SHARE_MIB=2560"
+    ]
+  }
+}
