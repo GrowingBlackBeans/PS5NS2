@@ -1,0 +1,27 @@
+{
+  "run_id": "runM19CF-36-J4",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, docked, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 3 line(s) removed",
+  "intent": "Phase 4 M1B-F batch 9CF: JIT and kernel out, against this batch's own controls.",
+  "batch": "M1 batch 9CF",
+  "batch_position": 36,
+  "rules_sha1_12": "ea090ce78f2d",
+  "arm": {
+    "name": "M19CF-j",
+    "unit": "JIT and kernel",
+    "lines_removed": [
+      "EDEN_JIT_PAGE_REUSE",
+      "EDEN_JIT_CACHE_MIB",
+      "EDEN_KERNEL_RESOURCE_MIB"
+    ]
+  }
+}
