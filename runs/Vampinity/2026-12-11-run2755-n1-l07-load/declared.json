@@ -1,0 +1,22 @@
+{
+ "author": "Vampinity",
+ "run_id": "run2755-n1-l07-load",
+ "batch": "n1",
+ "kit": "n1",
+ "arm": "loop (field, the town, indoors)",
+ "arm_lines": [],
+ "control": false,
+ "counted": false,
+ "why_not_counted": "OFF the control's base (MEASURING §1a): T191bsqW (Dec 3 2026 20:18:17) with six play lines (v4.0d without EDEN_UP_GPU_PASS_TIME). Informs only.",
+ "route": "field-to-past-field, then on to the town and indoors (~13 min)",
+ "intended_cache": "batch D's store prep_5093ab9e, warm",
+ "runner": "Vampinity's bench runner",
+ "console": "base PS5, docked, 1x",
+ "build": {
+  "tag": "T191bsqW"
+ },
+ "ending": "script_end",
+ "env": "play: v4.0d without EDEN_UP_GPU_PASS_TIME",
+ "notes": "No crash: ran to the script end (830 s). Worst frame 692.4 ms. Store prep_5093ab9e reused (78701).",
+ "written": "2026-12-11"
+}
