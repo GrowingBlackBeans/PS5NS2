@@ -1,0 +1,30 @@
+# 6b movie route (13 Dec 2026, GrowingBlackBeans): the baseline route's opening, cut after the opening movie, for batch
+# MV (lane 6b, the two AV1 decoder lines). The first-start opening is where both of the game's movies play: movie 1
+# (the short clip during the first load) and movie 2 (the opening movie, ~154 s, 9,232 frames at 60 fps), as in
+# Vampinity's 6b read (route-v10e, 9-10 Dec, off base).
+# Every command line down to the dialog's GONE is the baseline route's (zelda-first-start-watch-wait-30s.v9.txt; v6 is
+# the same down to there), unchanged. After it, no input: movie 2 plays with no button (an A during a movie is untested),
+# and the start ends at C+175 s (C = the dialog went), after movie 2's last frame (~C+155) and before the black load
+# into the first outdoor shot (C+191-195). About 4 min a start.
+# Save: the baseline's six-slot save (save-exports/baseline/), imported before the sitting, so the overwrite dialog
+# shows. EDEN_TEST_DISCARD_SAVE=1 keeps every write off it.
+# Clock: seconds count from EDEN_GUEST_START; lines after a WAIT count from the moment it was met (test_harness.h).
+# Title, no input before it (an A there picks Continue).
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+# DOWN to New Game. The second DOWN only plays if New Game has not lit up 2 s after the first.
+1.5 DOWN 150
+3.5 DOWN 150
+1.6 WAIT 5 LOOK 551 802 23 28 6x3:removed
+# New Game.
+0.5 A 150
+0 WAIT 15 LOOK 350 385 300 90 24x4:removed
+# The dialog: UP lights Start if Cancel is lit; the stick is a second try.
+1.5 UP 150
+3.5 LSTICK 128 0 250
+0.6 WAIT 6 LOOK 400 555 195 95 16x4:removed
+# Start. The second A only plays if the dialog is still up 3 s later.
+0.4 A 150
+3.0 A 150
+0 WAIT 10 GONE 350 385 300 90 24x4:removed
+# --- Movie 2 plays (no input). End after it.
+175 END
