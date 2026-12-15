@@ -1,6 +1,6 @@
-# PS5S2
+# PS5NS2
 
-PS5S2 is GrowingBlackBeans' copy of **Green Hat Boy** (Vampinity/GreenHatBoy), with our own working material added.
+PS5NS2 is GrowingBlackBeans' copy of **Green Hat Boy** (Vampinity/GreenHatBoy), with our own working material added.
 It keeps the whole history, and every author's work keeps its author and credit. It is under the same licence,
 GPL-3.0 (`LICENSE`).
 

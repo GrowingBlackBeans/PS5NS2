@@ -1,10 +1,10 @@
-# PS5S2
+# PS5NS2
 
 **A Switch 2 emulator for the base PS5, measured one change at a time.**
 
-PS5S2 carries on the work of [Green Hat Boy](https://github.com/Vampinity/GreenHatBoy) (GHB) and keeps its full
+PS5NS2 carries on the work of [Green Hat Boy](https://github.com/Vampinity/GreenHatBoy) (GHB) and keeps its full
 history. It adds GrowingBlackBeans' measuring tools, docs and builds. The emulator was **EglantinePS5**, a PS5 port
-of the Eden Switch emulator, run as homebrew; now, it's **PS5S2**.
+of the Eden Switch emulator, run as homebrew; now, it's **PS5NS2**.
 
 > [!IMPORTANT]
 > **Unofficial and experimental. No game is included here, and none is linked.** This repository holds emulator work,
@@ -14,7 +14,7 @@ of the Eden Switch emulator, run as homebrew; now, it's **PS5S2**.
 
 ## The project
 
-PS5S2 is about Switch 2 games on a base PS5 (firmware 13.60, handheld, 1x). The aim for each game is **a played
+PS5NS2 is about Switch 2 games on a base PS5 (firmware 13.60, handheld, 1x). The aim for each game is **a played
 session that is smooth, survives, and looks right**:
 - a steady 30 fps (33.3 ms a frame) **without frame-generation**;
 - no long hitches;
@@ -65,7 +65,7 @@ What the alpha does, measured over about 480 scripted starts on 13.60, handheld,
 The frame is a relay: the game's CPU, then the emulator's graphics thread, then the PS5's GPU, mostly taking turns.
 No single stage is saturated. After the load, the GPU alone is over the 30 fps budget.
 
-<p align="center"><img src="docs/img/ps5s2/frame-relay.svg" width="100%" alt="The frame relay: the game's CPU, the graphics thread's front and back, and the PS5's GPU, with milliseconds a frame on the field walk and after the load, against the 33.3 ms budget"></p>
+<p align="center"><img src="docs/img/ps5ns2/frame-relay.svg" width="100%" alt="The frame relay: the game's CPU, the graphics thread's front and back, and the PS5's GPU, with milliseconds a frame on the field walk and after the load, against the 33.3 ms budget"></p>
 
 **Since the alpha, no new patches go in until we can measure what a change does.** With three people, three builds,
 three envs and two firmwares, we couldn't tell whether a change made things worse. So the work since has been the
@@ -74,7 +74,7 @@ measuring itself. Since 10 December, a result counts only if it ran on the alpha
 
 ## The roadmap
 
-<p align="center"><img src="docs/img/ps5s2/roadmap.svg" width="100%" alt="The roadmap: phases 0 to 6, each with its goal and what it means, and its main pieces of work coloured done, in progress or not started"></p>
+<p align="center"><img src="docs/img/ps5ns2/roadmap.svg" width="100%" alt="The roadmap: phases 0 to 6, each with its goal and what it means, and its main pieces of work coloured done, in progress or not started"></p>
 
 Seven phases, built on round 1's game. Each one ends on a condition, not a date. Round 2's games reuse the regime
 and start at phase 3 (make the control real) for each game.
@@ -95,7 +95,7 @@ line tested on and off against the control on a scripted route. The lines are gr
 to be tested. Lines in the same lane are tested the same way: a desk read, a batch on the control's own shader store, a
 store of their own, or a route other than the field.
 
-<p align="center"><img src="docs/img/ps5s2/phase4-lanes.svg" width="100%" alt="Phase 4's lanes 0 to 9: what each lane tested and found, and every settings line in it"></p>
+<p align="center"><img src="docs/img/ps5ns2/phase4-lanes.svg" width="100%" alt="Phase 4's lanes 0 to 9: what each lane tested and found, and every settings line in it"></p>
 
 - **Done:**
   - lanes 0 to 4 and lane 7: 144 of the 172 lines are explained;
@@ -132,7 +132,7 @@ The **coverage map** has one box per thing that decides whether a game is good t
 memory at each load, flashes, crashes, audio, input lag. Phase 6 ends when every box has a number from a tool that
 repeats, not a guess.
 
-<p align="center"><img src="docs/img/ps5s2/phase6-coverage.svg" width="100%" alt="Phase 6's coverage map: every box with what it measures and whether it has a number, in progress or not started"></p>
+<p align="center"><img src="docs/img/ps5ns2/phase6-coverage.svg" width="100%" alt="Phase 6's coverage map: every box with what it measures and whether it has a number, in progress or not started"></p>
 
 **In:**
 - all five scripted routes;
@@ -210,10 +210,10 @@ Phases 5 and 6 still end on conditions, not dates, so this estimate gets revised
 - [Releases](https://github.com/GrowingBlackBeans/PS5S2/releases): our builds a186-gbb3/4/5 and t134-gbb10, with
   symbols.
 - [PS5S2-source](https://github.com/GrowingBlackBeans/PS5S2-source): the T-build source line and our build branches.
-- [`PS5S2.md`](PS5S2.md): what this copy holds, and what was taken out and why.
+- [`PS5NS2.md`](PS5NS2.md): what this copy holds, and what was taken out and why.
 
 ## Credit
-**PS5S2 is built on Green Hat Boy**, Vampinity's project, made together with GrowingBlackBeans and waveydude. Its
+**PS5NS2 is built on Green Hat Boy**, Vampinity's project, made together with GrowingBlackBeans and waveydude. Its
 history, runs, findings and builds are all here with their authors (`CREDITS.md`). The alpha, the T-builds, the runner,
 the capture tools and much of the memory work are Vampinity's. The scorer, the two-frame guard, the refusal fit and the
 long-play work are waveydude's. It builds on [viejunerd's EglantinePS5 NUP build](https://github.com/viejunerd/Eglantine-PS5-),
