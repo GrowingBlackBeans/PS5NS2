@@ -1,0 +1,59 @@
+# 5p gate route (13 Dec 2026, GrowingBlackBeans): the field route without its steered walk, for batch PP (5p, the
+# pointer lines out). With those lines out the field route's steering lost the minimap arrow after point 3 of line 57
+# (L5 amendment 1, 6 Dec: build-mp run8, proof-p2 run9, steer_timeout at 238 s). So this route starts from a save made
+# on the gate line, just short of the bridge, facing the gate (the save `field-gate`, made by the user, 14 Dec), and
+# keeps only what never steered: the title and load presses, the field check, and the blind push into the gate.
+# Lines 1-46's title, load and field check are the field route's (c4fada64155f) unchanged; the push, the load and the
+# stand after it are its lines 79-102, with the push block (ZL to the GONE) moved 1.8 s later: the ZL comes 2.0 s after
+# the field check (not 0.2 s after a steer), for the fade-in after a load; the spacing inside the block is unchanged.
+#
+# What it can't measure: the field walk (no walk). Six of the seven numbers; walk fps is "not on this route".
+# Save: `field-gate` (save-exports/field-gate/), imported before the sitting as the field save is for every other one.
+# A wrong save stops at the field check (wait_timeout line 46), as on the field route.
+#
+# Clock: seconds count from EDEN_GUEST_START. Lines after a WAIT, MAYBE or STEER count from the moment that line
+# was met (test_harness.h). Stick: raw 0-255, 128 centre, y=0 is up on the stick = where the camera looks.
+# LOOK grids: as the field route (title, load, fieldmap); fieldmap matched every field frame of both owner sessions up
+# to inside the gate passage, so it matches at the gate too.
+# --- Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:removed
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:removed
+# --- Load screen: A on the newest save (the field one), A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:removed
+# --- Loading the field. No input. The hand session's in-game load of the same kind of save took ~25 s; 240 s for a
+# cold start (as d3). Met = the field minimap is on screen. A village minimap (wrong save) does not match: the
+# script then stops here (wait_timeout), which is the sign to pick another entry (README, "Tune").
+0 WAIT 240 LOOK 845 820 48 80 8x8:removed 80
+# --- The gate (field route lines 76-92, every time +1.8 s). ZL puts the camera behind the player, who was saved facing
+# the gate. Then push straight on: up the bridge and through the gate passage; nudges only if still in the field.
+2.0 ZL 150
+2.8 LSTICK 128 0 12000
+# Only if the minimap is still there after that (the GONE below drops every line not started yet): he is stuck at a
+# gate post or on a stone ledge beside the deck (run1393: right ledge, 897.2,744.2). Push up-right 25 degrees for
+# 3 s (off a left post or ledge, sliding along the wall into the passage), up-left 25 degrees for 3 s (off the right
+# ledge onto the deck, the way run1393 needed), then straight up 6 s. Stick relative to the camera, no ZL here (he
+# faces sideways after a nudge, so a ZL would turn the camera away from the gate).
+15.0 LSTICK 182 13 3000
+18.2 LSTICK 74 13 3000
+21.4 LSTICK 128 0 6000
+# Met = the field minimap is gone = the load into the area past the field has started (the screen goes black with
+# the small loading mark bottom right). Looks stop the moment it is met. Not met in 30 s = the push and the nudges
+# missed the gate: the script stops (wait_timeout), README "Tune".
+3.3 WAIT 30 GONE 845 820 48 80 8x8:removed 80
+# --- The load. No input and no frame looks for 120 s: the load is the thing under test (one long frame, ~2.1 GB
+# of graphics memory wanted). A crash here ends the test as a crash (the runner), the script never gets further.
+# At 120 s, a look only to label the run: met = the FIELD minimap is back (the player never left the field, e.g. the
+# GONE above was a menu or a game-over screen, the run does not count); skipped = not in the field.
+120 MAYBE 20 LOOK 845 820 48 80 8x8:removed 80
+# --- In the new area (if the load was survived): stand ~20 s, a short walk forward 6 s (away from the gate, into
+# the new area: the camera looks the way the player came in), stand, END at 160 s after the MAYBE section starts,
+# so ~300 s after the black. our runner ends the test 10 s after script_done.
+20 LSTICK 128 0 6000
+160 END

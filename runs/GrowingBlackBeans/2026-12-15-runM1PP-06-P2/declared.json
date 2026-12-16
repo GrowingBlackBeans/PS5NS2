@@ -1,0 +1,28 @@
+{
+  "run_id": "runM1PP-06-P2",
+  "control": false,
+  "intended_cache": "warm",
+  "route": "field-gate-5p.txt",
+  "route_sha1_12": "a7f504d527e2",
+  "build": {
+    "tag": "alpha-T186",
+    "note": "the release eboot as installed, 01.219.028"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed and 3 line(s) removed",
+  "intent": "Phase 4 M1B-F batch PP: 5p pointers out, against this batch's own controls.",
+  "batch": "M1 batch PP",
+  "batch_position": 6,
+  "rules_sha1_12": "21d219c14917",
+  "cache_copy": "mx-p (this arm's own store, BATCH-PP-RULES.md)",
+  "arm": {
+    "name": "M1PP-p",
+    "unit": "5p pointers",
+    "lines_removed": [
+      "EDEN_NX2_TABLE_POOL_MIB",
+      "EDEN_NX2_PAIRED_POINTERS",
+      "EDEN_NX2_NATIVE_TABLES"
+    ]
+  }
+}
