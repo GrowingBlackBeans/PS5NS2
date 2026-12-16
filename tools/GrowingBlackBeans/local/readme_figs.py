@@ -1,22 +1,25 @@
-"""Draw the README's two SVG figures from data, so they can be redrawn rather than hand-edited (10 Dec 2026).
+"""Draw the README's four SVG figures from data, so they can be redrawn rather than hand-edited (10 Dec 2026).
 
     python3 -I tools/GrowingBlackBeans/local/readme_figs.py OUT_DIR
 
 Writes OUT_DIR/frame-relay.svg (the frame relay on the alpha), OUT_DIR/roadmap.svg (phases 0-6 for outside readers:
 each phase's goal and meaning, and its main items, from PHASES below) and OUT_DIR/phase4-lanes.svg (phase 4's lanes 0-9:
 what each tested, and its lines, from LANES and LANE_LINES below), and OUT_DIR/phase6-coverage.svg (phase 6's
-coverage map: what each box measures and its state, from COVERAGE below). Each figure is drawn on its own white card, so it
-reads the same in GitHub's light and dark themes. Standard library only. Nothing here comes from any game's picture.
+coverage map: what each box measures and its state, from COVERAGE below). Each figure is drawn on its own dark card (one palette for all, 16 Dec),
+so it reads the same in GitHub's light and dark themes. Standard library only. Nothing here comes from any game's picture.
 """
 import html, json, pathlib, sys
 
+# One dark visual language for every README figure (16 Dec 2026): a near-black card, and each state drawn from the
+# dark end of one colour ramp (fill 800, border 400, text 50), the same on every figure.
 STATE = {  # fill, border, text
-    'done': ('#EAF3DE', '#3B6D11', '#27500A'),
-    'partial': ('#FAEEDA', '#854F0B', '#633806'),
-    'notyet': ('#F1EFE8', '#888780', '#444441'),
-    'offbase': ('#FAECE7', '#993C1D', '#712B13'),
+    'done': ('#27500A', '#639922', '#EAF3DE'),
+    'partial': ('#633806', '#BA7517', '#FAEEDA'),
+    'notyet': ('#444444', '#878787', '#EFEFEF'),
+    'offbase': ('#712B13', '#D85A30', '#FAECE7'),
 }
-INK, MUTE, FONT = '#1A201D', '#5F5E5A', 'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"'
+BG, PANEL, PANEL_LINE = '#1C1C1A', '#262624', '#5E5E5E'
+INK, MUTE, FONT = '#EFEFEF', '#B3B3B3', 'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"'
 esc = lambda s: html.escape(str(s), quote=True)
 
 
@@ -67,14 +70,14 @@ PHASES = [
      "The control is the unchanged alpha with its own settings file. Every test is a difference from it, so it has to repeat.",
      [('Source rebuilds identically', 'done'), ('Control on three firmwares', 'done'), ('Control runs packed, shared', 'done'),
       ('Scripted route arrives 5 of 5', 'done')]),
-    ('4', 'Explain the control', 'partial', 'No setting in the control unexplained.',
+    ('4', 'Explain the control', 'done', 'No setting in the control unexplained.',
      "The control's settings file has 172 lines. Each is tested on and off against the control, lane by lane (below), "
      'and gets a verdict.',
      [('Every line mapped to a lane', 'done'), ('Settings screened, bisected', 'done'), ('Memory batches A to D', 'done'),
       ('Same-store lines (lane 4)', 'done'), ('Weak verdicts re-tested (lane 7)', 'done'), ("Where a frame's time goes", 'done'),
-      ('Memory wear in long play', 'done'), ('Base check on every result', 'done'), ('Own-store lines (lane 5)', 'partial'),
-      ('Picture, movies, long play (6)', 'partial'), ('Docked, quiet lines off', 'partial'), ('Memory refusals: the fit', 'partial'),
-      ('Verdicts written up', 'partial')]),
+      ('Memory wear in long play', 'done'), ('Base check on every result', 'done'), ('Own-store lines (lane 5)', 'done'),
+      ('Picture, movies, long play (6)', 'done'), ('Docked, quiet lines off', 'done'), ('Memory refusals: the fit', 'done'),
+      ('Verdicts written up: 27 of 27', 'done')]),
     ('5', 'Build the gate', 'partial', 'Every change judged by the same gate.',
      'Noise floors from identical control runs, a permutation test, and four stages: stable, picture, fast, smooth.',
      [('Noise floors, cold and warm', 'done'), ('The gate tool', 'done'), ('Warm starts start the same', 'done'),
@@ -84,12 +87,13 @@ PHASES = [
      'Frame time, hitches, memory, flashes, crashes, audio and input lag, each measured by a tool that repeats.',
      [('Architecture review', 'done'), ('Five scripted routes', 'partial'), ('Unattended starts', 'partial'),
       ('Hitch trace on the control', 'partial'), ('One flash counter', 'partial'), ('Living evaluation report', 'partial'),
-      ('Measure-only instruments build', 'partial'), ('Capture in every start', 'notyet'), ('Audio dropouts', 'notyet'),
+      ('Instruments batch (IN) running', 'partial'), ('Bank skip on the control', 'partial'),
+      ('Capture in every start', 'notyet'), ('Audio dropouts', 'notyet'),
       ('Input lag', 'notyet')]),
 ]
 
 
-def roadmap(as_of='10 Dec 2026'):
+def roadmap(as_of='16 Dec 2026'):
     W, x0, lw, gap = 1100, 20, 330, 16
     cx = x0 + lw + gap                      # where the item boxes start
     cols, cw, ch, cg = 3, 232, 28, 6       # item boxes: 3 a row
@@ -104,7 +108,7 @@ def roadmap(as_of='10 Dec 2026'):
         y += h + 14
     H = y + 6
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
-         f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
+         f'<rect width="{W}" height="{H}" rx="12" fill="{BG}"/>',
          f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">The roadmap, phases 0 to 6 ({esc(as_of)})</text>',
          f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">Each phase ends on a condition, not a date. On the left, the phase and '
          f'what it means; on the right, its main pieces of work.</text>',
@@ -139,28 +143,34 @@ LANES = [
      'without console time.'),
     ('3', 'Memory batches A to D', 'done',
      'Holds at the big load, memory drains, reserves, scratch memory and wait timers, each taken out against the '
-     'control. Most were quiet; the drain moved. Batch D\'s one lead did not repeat on the control.'),
+     'control. Most were quiet; the drain at an area change moved (about 200 MiB more room) and stays on. The memory '
+     'report thread moved too: without it, a 215 ms frame in every window after the load.'),
     ('4', 'Everything else on the same shader store', 'done',
      'Driver cache, pipelines, texture cache, game-specific patches, thread placement and the JIT. Tested in mixes, '
-     'then alone where a mix moved; each was quiet alone. Closed 2 Dec.'),
-    ('5', 'Lines that need their own shader store', 'partial',
-     "These lines are part of the shader store's name, so each needs a store of its own before it can be taken out. "
-     'One at a time so far: four quiet, and lazy present moved (without it, memory runs tighter and the big load is '
-     'about 10 s slower). Six more run 10 to 12 Dec. Three pointer lines are not yet tested; the upscale lines go with lane 6.'),
-    ('6', 'Lines the field route cannot answer', 'partial',
-     'Lines that change the picture, act only in movies, or act only after about 9 minutes of play, so they need other '
-     'routes. The long-play line was quiet; the picture and movie lines are to be redone on the control.'),
+     'then alone: thread placement carries about 1.3 fps, stale targets about 180 MiB of room, JIT dispatch bits halve '
+     'the time near empty memory. The unpacked-file cache cap (about 200 MiB) moved once in a mix, never alone.'),
+    ('5', 'Lines that need their own shader store', 'done',
+     "Part of the shader store's name, so each needed a store of its own. Lazy present moved (memory tighter, the "
+     'load about 10 s slower without it), and so did the pipeline workers (more refusals, longer stalls). The '
+     'upscale network and the pointer lines were quiet as groups; the rest quiet alone.'),
+    ('6', 'Lines the field route cannot answer', 'done',
+     'Lines that change the picture, act only in movies, or only after about 9 minutes of play. The two movie lines '
+     'moved a little and stay on as a pair; without the ten picture lines the GPU is lost, so they stay on; the '
+     'long-play line was quiet.'),
     ('7', 'Weak verdicts: re-open or accept', 'done',
      'Lines whose earlier verdict rested on thin evidence: re-tested or accepted. The JIT set was split line by line; '
-     'its page table is worth about 1 fps. Closed 2 Dec.'),
-    ('8', 'Open questions on the roadmap', 'partial',
-     'Questions that aren\'t one line. Memory after the field and memory wear in long play are answered; the park wait '
-     'is to be redone on the control.'),
-    ('9', 'Close the phase', 'partial',
-     'All the quiet lines off together: handheld done, docked on 14 Dec. Then the memory-refusal fit (16 Dec), and '
-     'the verdicts.'),
+     'its page table (with page reuse) is worth about 1 fps, and the code-memory reserve about 200 MiB.'),
+    ('8', 'Open questions on the roadmap', 'done',
+     'Questions that aren\'t one line. Memory after the field and memory wear in long play are answered. Park wait, '
+     'tested added to the control: +3.3 fps on the walk, a candidate (picture and docked checks first).'),
+    ('9', 'Close the phase', 'done',
+     'All the quiet lines off together, handheld and docked; the memory-refusal fit (refusals 0 against 5-21, a '
+     'candidate); the verdicts, 27 of 27 (15 Dec).'),
 ]
-MOVED = {'EDEN_PS5_LAZY_PRESENT'}
+MOVED = {'EDEN_PS5_LAZY_PRESENT', 'EDEN_NX2_PIPELINE_WORKERS', 'EDEN_PS5_PIN', 'EDEN_PS5_PLACE', 'EDEN_JIT_TABLE',
+         'EDEN_NX2_CRAM_RESERVE_MIB', 'EDEN_NUP_CACHE_MIB', 'EDEN_UP_DRAIN_AT_AREA', 'EDEN_UP_PRESSURE_DRAIN',
+         'EDEN_UP_PRESSURE_DRAIN_PENDING_MIB', 'EDEN_UP_STALE_TARGETS', 'EDEN_JIT_DISPATCH_BITS', 'EDEN_MEMORY_REPORT_THREAD',
+         'EDEN_NX2_AV1_THREADS', 'EDEN_NX2_AV1_FRAME_DELAY'}   # phase 4's close-out, section 3 (15 Dec)
 
 
 def lanes():
@@ -175,13 +185,13 @@ def lanes():
         y += h + 10
     H = y + 10
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
-         f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
-         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Phase 4: every line of the control\'s settings, by lane (10 Dec 2026)</text>',
+         f'<rect width="{W}" height="{H}" rx="12" fill="{BG}"/>',
+         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Phase 4: every line of the control\'s settings, by lane (closed 15 Dec 2026)</text>',
          f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">The control\'s settings file has 172 lines. A lane groups the lines that '
          f'are tested the same way. Lanes 8 and 9 hold no lines of their own.</text>',
-         legend(x0, 84, [('done', 'closed'), ('partial', 'in progress')]),
-         f'<rect x="{x0 + 250}" y="{74}" width="14" height="14" rx="3" fill="#FFFFFF" stroke="{STATE["partial"][1]}" stroke-width="2"/>'
-         f'<text x="{x0 + 270}" y="{85}" font-size="12" fill="{MUTE}">a line whose test moved a number</text>']
+         legend(x0, 84, [('done', 'closed')]),
+         f'<rect x="{x0 + 120}" y="{74}" width="14" height="14" rx="3" fill="{BG}" stroke="{STATE["partial"][1]}" stroke-width="2"/>'
+         f'<text x="{x0 + 140}" y="{85}" font-size="12" fill="{MUTE}">a line whose test moved a number: kept on</text>']
     for no, title, st, d, lines, y, h in blocks:
         f, b, t = STATE[st]
         s.append(f'<rect x="{x0}" y="{y}" width="{W - 2 * x0}" height="{h}" rx="8" fill="{f}" stroke="{b}" stroke-width="1.2"/>')
@@ -194,7 +204,7 @@ def lanes():
         for j, name in enumerate(lines):
             lx, yy = x0 + 14 + (j % cols) * cw, ly + (j // cols) * lh
             if name in MOVED:
-                s.append(f'<rect x="{lx - 4}" y="{yy - 12}" width="{len(name) * 6.4 + 8:.0f}" height="16" rx="3" fill="#FFFFFF" '
+                s.append(f'<rect x="{lx - 4}" y="{yy - 12}" width="{len(name) * 6.4 + 8:.0f}" height="16" rx="3" fill="{BG}" '
                          f'stroke="{STATE["partial"][1]}" stroke-width="2"/>')
             s.append(f'<text x="{lx}" y="{yy}" font-size="10.5" {MONO} fill="{t}">{esc(name)}</text>')
     s.append('</svg>')
@@ -287,12 +297,12 @@ LANE_LINES = {
 COVERAGE = [
     ('What a frame costs, piece by piece',
      'Tools that split a frame\'s time and memory into its parts, so a fix can aim at the part that costs most.', [
-        ('CPU time of each graphics thread', 'partial', 'In the measure-only build; not yet run.'),
+        ('CPU time of each graphics thread', 'partial', 'In the measure-only build; running in batch IN.'),
         ('GPU time per kind of pass', 'partial', 'In the alpha, off in the control: turned on for one batch.'),
         ('What the graphics front waits for', 'partial', 'In the alpha, log only: about 12.5 ms a frame.'),
         ('The back\'s time by code region', 'partial', 'A sampler in the alpha; needs symbols to name regions.'),
-        ('Memory maps on a clock', 'partial', 'In the measure-only build: pools and heap pages by fill.'),
-        ('Upload bytes every 5 s', 'partial', 'In the measure-only build; not yet run.'),
+        ('Memory maps on a clock', 'partial', 'Pools and heap pages by fill; running in batch IN.'),
+        ('Upload bytes every 5 s', 'partial', 'In the measure-only build; running in batch IN.'),
         ('Who holds the memory pool', 'done', 'Read from 101 control runs: slack and GPU-written images.'),
         ('Memory packing against hitches', 'done', 'During the big load, nearly every slow window was unpacking.'),
         ('System calls and kernel locks', 'notyet', 'Hidden inside the core threads; needs a build.'),
@@ -301,9 +311,9 @@ COVERAGE = [
     ('Picture, sound and feel',
      'What a player notices beyond frame rate. Each needs a tool that gives the same number twice.', [
         ('Hitch trace on the control', 'partial', 'The alpha bins frame times; the rule for a hitch is fixed.'),
-        ('One flash counter', 'partial', 'Two exist (in the emulator, and from a capture); pick one.'),
+        ('One flash counter', 'partial', 'The emulator\'s counter runs in batch IN; capture next.'),
         ('Game speed', 'partial', 'The alpha can log it; not on in the control yet.'),
-        ('Capture in every start', 'notyet', 'A full-rate video beside every scripted start.'),
+        ('Capture in every start', 'notyet', 'A 60 fps card on the runner; designed, card on order.'),
         ('Audio dropouts', 'notyet', 'Dropouts a minute and time lost, from a capture with sound.'),
         ('Input lag', 'notyet', 'Milliseconds from a button press to the frame that shows it.'),
         ('Rendering checks', 'notyet', 'Missing or wrong objects at fixed camera points.'),
@@ -350,13 +360,13 @@ def coverage():
     H = y + 10
     n = {k: sum(1 for *_, its in COVERAGE for it in its if it[1] == k) for k in ('done', 'partial', 'notyet')}
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
-         f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
-         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Phase 6: the coverage map, box by box (10 Dec 2026)</text>',
+         f'<rect width="{W}" height="{H}" rx="12" fill="{BG}"/>',
+         f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Phase 6: the coverage map, box by box (16 Dec 2026)</text>',
          f'<text x="{x0}" y="56" font-size="13" fill="{MUTE}">Phase 6 ends when every box has a number from a tool that repeats. '
          f'{n["done"]} done, {n["partial"]} in progress, {n["notyet"]} not started.</text>',
          legend(x0, 84, [('done', 'has a number'), ('partial', 'in progress'), ('notyet', 'not started')])]
     for title, d, rows, ih, y, h in blocks:
-        s.append(f'<rect x="{x0}" y="{y}" width="{W - 2 * x0}" height="{h}" rx="8" fill="#FAFAF7" stroke="#B4B2A9"/>')
+        s.append(f'<rect x="{x0}" y="{y}" width="{W - 2 * x0}" height="{h}" rx="8" fill="{PANEL}" stroke="{PANEL_LINE}"/>')
         s.append(f'<text x="{x0 + 14}" y="{y + 24}" font-size="15" font-weight="600" fill="{INK}">{esc(title)}</text>')
         for k, line in enumerate(d):
             s.append(f'<text x="{x0 + 14}" y="{y + 44 + k * 17}" font-size="12.5" fill="{MUTE}">{esc(line)}</text>')
@@ -390,7 +400,7 @@ def relay():
     y0 = 92
     H = 430
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" {FONT}>',
-         f'<rect width="{W}" height="{H}" rx="12" fill="#FFFFFF"/>',
+         f'<rect width="{W}" height="{H}" rx="12" fill="{BG}"/>',
          '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
          f'<path d="M0,0 L10,5 L0,10 z" fill="{MUTE}"/></marker></defs>',
          f'<text x="{x0}" y="34" font-size="20" font-weight="600" fill="{INK}">Where a frame goes: a relay (the alpha, Ocarina of Time)</text>',

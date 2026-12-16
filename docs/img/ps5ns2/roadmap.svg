@@ -1,137 +1,139 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1056" width="1100" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<rect width="1100" height="1056" rx="12" fill="#FFFFFF"/>
-<text x="20" y="34" font-size="20" font-weight="600" fill="#1A201D">The roadmap, phases 0 to 6 (10 Dec 2026)</text>
-<text x="20" y="56" font-size="13" fill="#5F5E5A">Each phase ends on a condition, not a date. On the left, the phase and what it means; on the right, its main pieces of work.</text>
-<rect x="20" y="72" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#3B6D11"/><text x="40" y="83" font-size="12" fill="#5F5E5A">done</text><rect x="78" y="72" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B"/><text x="98" y="83" font-size="12" fill="#5F5E5A">in progress</text><rect x="185" y="72" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#888780"/><text x="205" y="83" font-size="12" fill="#5F5E5A">not started</text>
-<rect x="20" y="100" width="330" height="98" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.5"/>
-<text x="34" y="124" font-size="15" font-weight="600" fill="#27500A">0. Secure what exists</text>
-<text x="34" y="144" font-size="13" font-style="italic" fill="#27500A">Nothing can be lost to one command.</text>
-<text x="34" y="166" font-size="12.5" fill="#27500A">The build branch, the alpha&#x27;s source and the test</text>
-<text x="34" y="183" font-size="12.5" fill="#27500A">recordings are backed up and can be restored.</text>
-<rect x="366" y="100" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="118.5" font-size="12.5" fill="#27500A">Build branch rescued</text>
-<rect x="604" y="100" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="118.5" font-size="12.5" fill="#27500A">Alpha&#x27;s source bundled, restored</text>
-<rect x="842" y="100" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="852" y="118.5" font-size="12.5" fill="#27500A">Recordings backed up</text>
-<rect x="20" y="212" width="330" height="115" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.5"/>
-<text x="34" y="236" font-size="15" font-weight="600" fill="#27500A">1. Read what we already have</text>
-<text x="34" y="256" font-size="13" font-style="italic" fill="#27500A">Every earlier run scored.</text>
-<text x="34" y="278" font-size="12.5" fill="#27500A">Before testing anything new, score every run</text>
-<text x="34" y="295" font-size="12.5" fill="#27500A">already on file with one shared scorer, and</text>
-<text x="34" y="312" font-size="12.5" fill="#27500A">publish what it covers.</text>
-<rect x="366" y="212" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="230.5" font-size="12.5" fill="#27500A">One scorer for every run</text>
-<rect x="604" y="212" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="230.5" font-size="12.5" fill="#27500A">1,332 earlier runs scored</text>
-<rect x="842" y="212" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="852" y="230.5" font-size="12.5" fill="#27500A">Memory readers for the logs</text>
-<rect x="366" y="246" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="264.5" font-size="12.5" fill="#27500A">Coverage report published</text>
-<rect x="20" y="341" width="330" height="115" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.5"/>
-<text x="34" y="365" font-size="15" font-weight="600" fill="#27500A">2. Write the rules down</text>
-<text x="34" y="385" font-size="13" font-style="italic" fill="#27500A">How to measure is written in the repo.</text>
-<text x="34" y="407" font-size="12.5" fill="#27500A">How a run is set up, what it records, which</text>
-<text x="34" y="424" font-size="12.5" fill="#27500A">numbers count, and in what order problems are</text>
-<text x="34" y="441" font-size="12.5" fill="#27500A">taken.</text>
-<rect x="366" y="341" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="359.5" font-size="12.5" fill="#27500A">Measuring rules</text>
-<rect x="604" y="341" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="359.5" font-size="12.5" fill="#27500A">Run contract: ten fixed numbers</text>
-<rect x="842" y="341" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="852" y="359.5" font-size="12.5" fill="#27500A">Order of priorities</text>
-<rect x="366" y="375" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="393.5" font-size="12.5" fill="#27500A">No game pictures in the repo</text>
-<rect x="20" y="470" width="330" height="115" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.5"/>
-<text x="34" y="494" font-size="15" font-weight="600" fill="#27500A">3. Make the control real</text>
-<text x="34" y="514" font-size="13" font-style="italic" fill="#27500A">One stable, repeatable reference.</text>
-<text x="34" y="536" font-size="12.5" fill="#27500A">The control is the unchanged alpha with its own</text>
-<text x="34" y="553" font-size="12.5" fill="#27500A">settings file. Every test is a difference from it,</text>
-<text x="34" y="570" font-size="12.5" fill="#27500A">so it has to repeat.</text>
-<rect x="366" y="470" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="488.5" font-size="12.5" fill="#27500A">Source rebuilds identically</text>
-<rect x="604" y="470" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="488.5" font-size="12.5" fill="#27500A">Control on three firmwares</text>
-<rect x="842" y="470" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="852" y="488.5" font-size="12.5" fill="#27500A">Control runs packed, shared</text>
-<rect x="366" y="504" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="522.5" font-size="12.5" fill="#27500A">Scripted route arrives 5 of 5</text>
-<rect x="20" y="599" width="330" height="164" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
-<text x="34" y="623" font-size="15" font-weight="600" fill="#633806">4. Explain the control</text>
-<text x="34" y="643" font-size="13" font-style="italic" fill="#633806">No setting in the control unexplained.</text>
-<text x="34" y="665" font-size="12.5" fill="#633806">The control&#x27;s settings file has 172 lines. Each is</text>
-<text x="34" y="682" font-size="12.5" fill="#633806">tested on and off against the control, lane by</text>
-<text x="34" y="699" font-size="12.5" fill="#633806">lane (below), and gets a verdict.</text>
-<rect x="366" y="599" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="617.5" font-size="12.5" fill="#27500A">Every line mapped to a lane</text>
-<rect x="604" y="599" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="617.5" font-size="12.5" fill="#27500A">Settings screened, bisected</text>
-<rect x="842" y="599" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="852" y="617.5" font-size="12.5" fill="#27500A">Memory batches A to D</text>
-<rect x="366" y="633" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="651.5" font-size="12.5" fill="#27500A">Same-store lines (lane 4)</text>
-<rect x="604" y="633" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="651.5" font-size="12.5" fill="#27500A">Weak verdicts re-tested (lane 7)</text>
-<rect x="842" y="633" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="852" y="651.5" font-size="12.5" fill="#27500A">Where a frame&#x27;s time goes</text>
-<rect x="366" y="667" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="685.5" font-size="12.5" fill="#27500A">Memory wear in long play</text>
-<rect x="604" y="667" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="685.5" font-size="12.5" fill="#27500A">Base check on every result</text>
-<rect x="842" y="667" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="852" y="685.5" font-size="12.5" fill="#633806">Own-store lines (lane 5)</text>
-<rect x="366" y="701" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="376" y="719.5" font-size="12.5" fill="#633806">Picture, movies, long play (6)</text>
-<rect x="604" y="701" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="614" y="719.5" font-size="12.5" fill="#633806">Docked, quiet lines off</text>
-<rect x="842" y="701" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="852" y="719.5" font-size="12.5" fill="#633806">Memory refusals: the fit</text>
-<rect x="366" y="735" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="376" y="753.5" font-size="12.5" fill="#633806">Verdicts written up</text>
-<rect x="20" y="777" width="330" height="115" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
-<text x="34" y="801" font-size="15" font-weight="600" fill="#633806">5. Build the gate</text>
-<text x="34" y="821" font-size="13" font-style="italic" fill="#633806">Every change judged by the same gate.</text>
-<text x="34" y="843" font-size="12.5" fill="#633806">Noise floors from identical control runs, a</text>
-<text x="34" y="860" font-size="12.5" fill="#633806">permutation test, and four stages: stable,</text>
-<text x="34" y="877" font-size="12.5" fill="#633806">picture, fast, smooth.</text>
-<rect x="366" y="777" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="795.5" font-size="12.5" fill="#27500A">Noise floors, cold and warm</text>
-<rect x="604" y="777" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="795.5" font-size="12.5" fill="#27500A">The gate tool</text>
-<rect x="842" y="777" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="852" y="795.5" font-size="12.5" fill="#27500A">Warm starts start the same</text>
-<rect x="366" y="811" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="829.5" font-size="12.5" fill="#27500A">Memory at the wall measured</text>
-<rect x="604" y="811" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="614" y="829.5" font-size="12.5" fill="#27500A">Crashes and refusals scored</text>
-<rect x="842" y="811" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="852" y="829.5" font-size="12.5" fill="#27500A">The frame after a black screen</text>
-<rect x="366" y="845" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="376" y="863.5" font-size="12.5" fill="#633806">Picture stage: flash counter</text>
-<rect x="20" y="906" width="330" height="130" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
-<text x="34" y="930" font-size="15" font-weight="600" fill="#633806">6. Finish the regime</text>
-<text x="34" y="950" font-size="13" font-style="italic" fill="#633806">Every part of the coverage map has a number.</text>
-<text x="34" y="972" font-size="12.5" fill="#633806">Frame time, hitches, memory, flashes, crashes,</text>
-<text x="34" y="989" font-size="12.5" fill="#633806">audio and input lag, each measured by a tool that</text>
-<text x="34" y="1006" font-size="12.5" fill="#633806">repeats.</text>
-<rect x="366" y="906" width="232" height="28" rx="6" fill="#EAF3DE" stroke="#3B6D11"/>
-<text x="376" y="924.5" font-size="12.5" fill="#27500A">Architecture review</text>
-<rect x="604" y="906" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="614" y="924.5" font-size="12.5" fill="#633806">Five scripted routes</text>
-<rect x="842" y="906" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="852" y="924.5" font-size="12.5" fill="#633806">Unattended starts</text>
-<rect x="366" y="940" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="376" y="958.5" font-size="12.5" fill="#633806">Hitch trace on the control</text>
-<rect x="604" y="940" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="614" y="958.5" font-size="12.5" fill="#633806">One flash counter</text>
-<rect x="842" y="940" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="852" y="958.5" font-size="12.5" fill="#633806">Living evaluation report</text>
-<rect x="366" y="974" width="232" height="28" rx="6" fill="#FAEEDA" stroke="#854F0B"/>
-<text x="376" y="992.5" font-size="12.5" fill="#633806">Measure-only instruments build</text>
-<rect x="604" y="974" width="232" height="28" rx="6" fill="#F1EFE8" stroke="#888780"/>
-<text x="614" y="992.5" font-size="12.5" fill="#444441">Capture in every start</text>
-<rect x="842" y="974" width="232" height="28" rx="6" fill="#F1EFE8" stroke="#888780"/>
-<text x="852" y="992.5" font-size="12.5" fill="#444441">Audio dropouts</text>
-<rect x="366" y="1008" width="232" height="28" rx="6" fill="#F1EFE8" stroke="#888780"/>
-<text x="376" y="1026.5" font-size="12.5" fill="#444441">Input lag</text>
+<rect width="1100" height="1056" rx="12" fill="#1C1C1A"/>
+<text x="20" y="34" font-size="20" font-weight="600" fill="#EFEFEF">The roadmap, phases 0 to 6 (16 Dec 2026)</text>
+<text x="20" y="56" font-size="13" fill="#B3B3B3">Each phase ends on a condition, not a date. On the left, the phase and what it means; on the right, its main pieces of work.</text>
+<rect x="20" y="72" width="14" height="14" rx="3" fill="#27500A" stroke="#639922"/><text x="40" y="83" font-size="12" fill="#B3B3B3">done</text><rect x="78" y="72" width="14" height="14" rx="3" fill="#633806" stroke="#BA7517"/><text x="98" y="83" font-size="12" fill="#B3B3B3">in progress</text><rect x="185" y="72" width="14" height="14" rx="3" fill="#444444" stroke="#878787"/><text x="205" y="83" font-size="12" fill="#B3B3B3">not started</text>
+<rect x="20" y="100" width="330" height="98" rx="8" fill="#27500A" stroke="#639922" stroke-width="1.5"/>
+<text x="34" y="124" font-size="15" font-weight="600" fill="#EAF3DE">0. Secure what exists</text>
+<text x="34" y="144" font-size="13" font-style="italic" fill="#EAF3DE">Nothing can be lost to one command.</text>
+<text x="34" y="166" font-size="12.5" fill="#EAF3DE">The build branch, the alpha&#x27;s source and the test</text>
+<text x="34" y="183" font-size="12.5" fill="#EAF3DE">recordings are backed up and can be restored.</text>
+<rect x="366" y="100" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="118.5" font-size="12.5" fill="#EAF3DE">Build branch rescued</text>
+<rect x="604" y="100" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="118.5" font-size="12.5" fill="#EAF3DE">Alpha&#x27;s source bundled, restored</text>
+<rect x="842" y="100" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="118.5" font-size="12.5" fill="#EAF3DE">Recordings backed up</text>
+<rect x="20" y="212" width="330" height="115" rx="8" fill="#27500A" stroke="#639922" stroke-width="1.5"/>
+<text x="34" y="236" font-size="15" font-weight="600" fill="#EAF3DE">1. Read what we already have</text>
+<text x="34" y="256" font-size="13" font-style="italic" fill="#EAF3DE">Every earlier run scored.</text>
+<text x="34" y="278" font-size="12.5" fill="#EAF3DE">Before testing anything new, score every run</text>
+<text x="34" y="295" font-size="12.5" fill="#EAF3DE">already on file with one shared scorer, and</text>
+<text x="34" y="312" font-size="12.5" fill="#EAF3DE">publish what it covers.</text>
+<rect x="366" y="212" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="230.5" font-size="12.5" fill="#EAF3DE">One scorer for every run</text>
+<rect x="604" y="212" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="230.5" font-size="12.5" fill="#EAF3DE">1,332 earlier runs scored</text>
+<rect x="842" y="212" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="230.5" font-size="12.5" fill="#EAF3DE">Memory readers for the logs</text>
+<rect x="366" y="246" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="264.5" font-size="12.5" fill="#EAF3DE">Coverage report published</text>
+<rect x="20" y="341" width="330" height="115" rx="8" fill="#27500A" stroke="#639922" stroke-width="1.5"/>
+<text x="34" y="365" font-size="15" font-weight="600" fill="#EAF3DE">2. Write the rules down</text>
+<text x="34" y="385" font-size="13" font-style="italic" fill="#EAF3DE">How to measure is written in the repo.</text>
+<text x="34" y="407" font-size="12.5" fill="#EAF3DE">How a run is set up, what it records, which</text>
+<text x="34" y="424" font-size="12.5" fill="#EAF3DE">numbers count, and in what order problems are</text>
+<text x="34" y="441" font-size="12.5" fill="#EAF3DE">taken.</text>
+<rect x="366" y="341" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="359.5" font-size="12.5" fill="#EAF3DE">Measuring rules</text>
+<rect x="604" y="341" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="359.5" font-size="12.5" fill="#EAF3DE">Run contract: ten fixed numbers</text>
+<rect x="842" y="341" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="359.5" font-size="12.5" fill="#EAF3DE">Order of priorities</text>
+<rect x="366" y="375" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="393.5" font-size="12.5" fill="#EAF3DE">No game pictures in the repo</text>
+<rect x="20" y="470" width="330" height="115" rx="8" fill="#27500A" stroke="#639922" stroke-width="1.5"/>
+<text x="34" y="494" font-size="15" font-weight="600" fill="#EAF3DE">3. Make the control real</text>
+<text x="34" y="514" font-size="13" font-style="italic" fill="#EAF3DE">One stable, repeatable reference.</text>
+<text x="34" y="536" font-size="12.5" fill="#EAF3DE">The control is the unchanged alpha with its own</text>
+<text x="34" y="553" font-size="12.5" fill="#EAF3DE">settings file. Every test is a difference from it,</text>
+<text x="34" y="570" font-size="12.5" fill="#EAF3DE">so it has to repeat.</text>
+<rect x="366" y="470" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="488.5" font-size="12.5" fill="#EAF3DE">Source rebuilds identically</text>
+<rect x="604" y="470" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="488.5" font-size="12.5" fill="#EAF3DE">Control on three firmwares</text>
+<rect x="842" y="470" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="488.5" font-size="12.5" fill="#EAF3DE">Control runs packed, shared</text>
+<rect x="366" y="504" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="522.5" font-size="12.5" fill="#EAF3DE">Scripted route arrives 5 of 5</text>
+<rect x="20" y="599" width="330" height="164" rx="8" fill="#27500A" stroke="#639922" stroke-width="1.5"/>
+<text x="34" y="623" font-size="15" font-weight="600" fill="#EAF3DE">4. Explain the control</text>
+<text x="34" y="643" font-size="13" font-style="italic" fill="#EAF3DE">No setting in the control unexplained.</text>
+<text x="34" y="665" font-size="12.5" fill="#EAF3DE">The control&#x27;s settings file has 172 lines. Each is</text>
+<text x="34" y="682" font-size="12.5" fill="#EAF3DE">tested on and off against the control, lane by</text>
+<text x="34" y="699" font-size="12.5" fill="#EAF3DE">lane (below), and gets a verdict.</text>
+<rect x="366" y="599" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="617.5" font-size="12.5" fill="#EAF3DE">Every line mapped to a lane</text>
+<rect x="604" y="599" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="617.5" font-size="12.5" fill="#EAF3DE">Settings screened, bisected</text>
+<rect x="842" y="599" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="617.5" font-size="12.5" fill="#EAF3DE">Memory batches A to D</text>
+<rect x="366" y="633" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="651.5" font-size="12.5" fill="#EAF3DE">Same-store lines (lane 4)</text>
+<rect x="604" y="633" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="651.5" font-size="12.5" fill="#EAF3DE">Weak verdicts re-tested (lane 7)</text>
+<rect x="842" y="633" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="651.5" font-size="12.5" fill="#EAF3DE">Where a frame&#x27;s time goes</text>
+<rect x="366" y="667" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="685.5" font-size="12.5" fill="#EAF3DE">Memory wear in long play</text>
+<rect x="604" y="667" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="685.5" font-size="12.5" fill="#EAF3DE">Base check on every result</text>
+<rect x="842" y="667" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="685.5" font-size="12.5" fill="#EAF3DE">Own-store lines (lane 5)</text>
+<rect x="366" y="701" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="719.5" font-size="12.5" fill="#EAF3DE">Picture, movies, long play (6)</text>
+<rect x="604" y="701" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="719.5" font-size="12.5" fill="#EAF3DE">Docked, quiet lines off</text>
+<rect x="842" y="701" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="719.5" font-size="12.5" fill="#EAF3DE">Memory refusals: the fit</text>
+<rect x="366" y="735" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="753.5" font-size="12.5" fill="#EAF3DE">Verdicts written up: 27 of 27</text>
+<rect x="20" y="777" width="330" height="115" rx="8" fill="#633806" stroke="#BA7517" stroke-width="1.5"/>
+<text x="34" y="801" font-size="15" font-weight="600" fill="#FAEEDA">5. Build the gate</text>
+<text x="34" y="821" font-size="13" font-style="italic" fill="#FAEEDA">Every change judged by the same gate.</text>
+<text x="34" y="843" font-size="12.5" fill="#FAEEDA">Noise floors from identical control runs, a</text>
+<text x="34" y="860" font-size="12.5" fill="#FAEEDA">permutation test, and four stages: stable,</text>
+<text x="34" y="877" font-size="12.5" fill="#FAEEDA">picture, fast, smooth.</text>
+<rect x="366" y="777" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="795.5" font-size="12.5" fill="#EAF3DE">Noise floors, cold and warm</text>
+<rect x="604" y="777" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="795.5" font-size="12.5" fill="#EAF3DE">The gate tool</text>
+<rect x="842" y="777" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="795.5" font-size="12.5" fill="#EAF3DE">Warm starts start the same</text>
+<rect x="366" y="811" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="829.5" font-size="12.5" fill="#EAF3DE">Memory at the wall measured</text>
+<rect x="604" y="811" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="614" y="829.5" font-size="12.5" fill="#EAF3DE">Crashes and refusals scored</text>
+<rect x="842" y="811" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="852" y="829.5" font-size="12.5" fill="#EAF3DE">The frame after a black screen</text>
+<rect x="366" y="845" width="232" height="28" rx="6" fill="#633806" stroke="#BA7517"/>
+<text x="376" y="863.5" font-size="12.5" fill="#FAEEDA">Picture stage: flash counter</text>
+<rect x="20" y="906" width="330" height="130" rx="8" fill="#633806" stroke="#BA7517" stroke-width="1.5"/>
+<text x="34" y="930" font-size="15" font-weight="600" fill="#FAEEDA">6. Finish the regime</text>
+<text x="34" y="950" font-size="13" font-style="italic" fill="#FAEEDA">Every part of the coverage map has a number.</text>
+<text x="34" y="972" font-size="12.5" fill="#FAEEDA">Frame time, hitches, memory, flashes, crashes,</text>
+<text x="34" y="989" font-size="12.5" fill="#FAEEDA">audio and input lag, each measured by a tool that</text>
+<text x="34" y="1006" font-size="12.5" fill="#FAEEDA">repeats.</text>
+<rect x="366" y="906" width="232" height="28" rx="6" fill="#27500A" stroke="#639922"/>
+<text x="376" y="924.5" font-size="12.5" fill="#EAF3DE">Architecture review</text>
+<rect x="604" y="906" width="232" height="28" rx="6" fill="#633806" stroke="#BA7517"/>
+<text x="614" y="924.5" font-size="12.5" fill="#FAEEDA">Five scripted routes</text>
+<rect x="842" y="906" width="232" height="28" rx="6" fill="#633806" stroke="#BA7517"/>
+<text x="852" y="924.5" font-size="12.5" fill="#FAEEDA">Unattended starts</text>
+<rect x="366" y="940" width="232" height="28" rx="6" fill="#633806" stroke="#BA7517"/>
+<text x="376" y="958.5" font-size="12.5" fill="#FAEEDA">Hitch trace on the control</text>
+<rect x="604" y="940" width="232" height="28" rx="6" fill="#633806" stroke="#BA7517"/>
+<text x="614" y="958.5" font-size="12.5" fill="#FAEEDA">One flash counter</text>
+<rect x="842" y="940" width="232" height="28" rx="6" fill="#633806" stroke="#BA7517"/>
+<text x="852" y="958.5" font-size="12.5" fill="#FAEEDA">Living evaluation report</text>
+<rect x="366" y="974" width="232" height="28" rx="6" fill="#633806" stroke="#BA7517"/>
+<text x="376" y="992.5" font-size="12.5" fill="#FAEEDA">Instruments batch (IN) running</text>
+<rect x="604" y="974" width="232" height="28" rx="6" fill="#633806" stroke="#BA7517"/>
+<text x="614" y="992.5" font-size="12.5" fill="#FAEEDA">Bank skip on the control</text>
+<rect x="842" y="974" width="232" height="28" rx="6" fill="#444444" stroke="#878787"/>
+<text x="852" y="992.5" font-size="12.5" fill="#EFEFEF">Capture in every start</text>
+<rect x="366" y="1008" width="232" height="28" rx="6" fill="#444444" stroke="#878787"/>
+<text x="376" y="1026.5" font-size="12.5" fill="#EFEFEF">Audio dropouts</text>
+<rect x="604" y="1008" width="232" height="28" rx="6" fill="#444444" stroke="#878787"/>
+<text x="614" y="1026.5" font-size="12.5" fill="#EFEFEF">Input lag</text>
 </svg>

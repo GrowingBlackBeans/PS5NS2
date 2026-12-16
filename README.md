@@ -6,6 +6,10 @@ PS5NS2 carries on the work of [Green Hat Boy](https://github.com/Vampinity/Green
 history. It adds GrowingBlackBeans' measuring tools, docs and builds. The emulator was **EglantinePS5**, a PS5 port
 of the Eden Switch emulator, run as homebrew; now, it's **PS5NS2**.
 
+**The move from GHB is complete (16 December 2026).** GHB's phase 4 closed on 15 December, and every GHB pull request
+through #119 is carried into this repository, cleaned the same way as its history. From here, phases 5 and 6 and
+everything after them happen in PS5NS2. GHB goes on separately, with Vampinity, for Ocarina of Time.
+
 > [!IMPORTANT]
 > **Unofficial and experimental. No game is included here, and none is linked.** This repository holds emulator work,
 > tools and test logs: no game files, no keys, no firmware, no shader caches, no saves, and nothing cut from any game's
@@ -34,7 +38,7 @@ floors. The emulator changes are judged on all of them.
 
 | Round | Game | State |
 |---|---|---|
-| 1 | **Ocarina of Time** (the Switch 2 release) | **in progress**: the first alpha shipped; the regime is built on it; alpha v2 is next |
+| 1 | **Ocarina of Time** (the Switch 2 release) | **in progress**: the first alpha shipped; phase 4 closed; phases 5 and 6 under way |
 | 2 | **Pokopia** | after Ocarina of Time holds a steady 30 fps |
 | 2 | **Orbitals** | after Ocarina of Time holds a steady 30 fps |
 | 2 | **Donkey Kong Bananza** | after Ocarina of Time holds a steady 30 fps |
@@ -46,7 +50,7 @@ Round 2 starts by measuring, not fixing. For each game:
 
 Only then does any change for it go through the gate, and a change for one game is also checked against the others.
 
-## Where it stands (10 December 2026): Ocarina of Time
+## Where it stands (16 December 2026): Ocarina of Time
 
 **The first alpha shipped on 15 November**: GHB's build T186 with play settings v4.0
 ([alpha-t186 in GHB's Releases](https://github.com/Vampinity/GreenHatBoy/releases/tag/alpha-t186)). It runs from a new
@@ -69,8 +73,21 @@ No single stage is saturated. After the load, the GPU alone is over the 30 fps b
 
 **Since the alpha, no new patches go in until we can measure what a change does.** With three people, three builds,
 three envs and two firmwares, we couldn't tell whether a change made things worse. So the work since has been the
-measuring itself. Since 10 December, a result counts only if it ran on the alpha's own build and the control env
-(MEASURING.md §1a, checked by `tools/stk/base_check.py`).
+measuring itself. A result counts only if it ran on the alpha's own build and the control env (MEASURING.md §1a,
+checked by `tools/stk/base_check.py`), or on a named test build that the batch's frozen rules allow.
+
+## Players' privacy, built in
+
+PS5NS2 is getting **player logs**: after a session or a crash, the emulator will send its logs so problems on other
+consoles can be read the way we read our own. Before any of that ships, the emulator itself makes sure **nothing that
+identifies a player is ever written to a log**: user numbers, PSN and profile names, chosen folders and files, volume
+labels, servers, accounts, secrets, typed text and device ids. Code that reads such a value registers it, and every
+log line is checked against the register before it is written.
+- **Built and tested (16 December):** the privacy layer on the alpha's own source, in a test build. Two canary starts
+  on our console, with made-up names planted in a game folder and a network share, wrote **0 hits in 98 log files**;
+  the logs show the values replaced, not just missing. Its cost against the alpha is being measured.
+- **Next:** the log upload itself, the setting to turn it off, and a first-launch notice that says it is on. Designed;
+  built after phase 6.
 
 ## The roadmap
 
@@ -85,45 +102,37 @@ and start at phase 3 (make the control real) for each game.
 | 1. Read what we already have | Every run scored, the report published | **met** |
 | 2. Write the rules down | Rules and the score row in the repo | **met** |
 | 3. Make the control real | The control is stable | **met** |
-| 4. Explain the control | No control switch unexplained | **in progress**: 8 of 13 items done, 5 in progress |
-| 5. Build the gate | The gate is live; the freeze ends | **nearly**: 6 of 7 items done |
-| 6. Finish the regime | Every box has a number | **started**: 1 of 10 items done, 6 in progress |
+| 4. Explain the control | No control switch unexplained | **met** (15 Dec): 27 of 27 verdicts |
+| 5. Build the gate | The gate is live; the freeze ends | **nearly**: 6 of 7 items done; the picture stage waits for capture |
+| 6. Finish the regime | Every box has a number | **in progress**: the instruments batch and the bank skip run 16 Dec |
 
-### Phase 4: explain the control
-The alpha's settings file has 172 lines. Phase 4 asks which of them do anything on Ocarina of Time, a batch at a time, each
-line tested on and off against the control on a scripted route. The lines are grouped into **lanes**, by how they have
-to be tested. Lines in the same lane are tested the same way: a desk read, a batch on the control's own shader store, a
-store of their own, or a route other than the field.
+### Phase 4: explain the control (met, 15 December)
+The alpha's settings file has 172 lines. Phase 4 asked which of them do anything on Ocarina of Time, a batch at a time,
+each line tested on and off against the control on a scripted route. The lines were grouped into **lanes**, by how they
+had to be tested: a desk read, a batch on the control's own shader store, a store of their own, or a route other than
+the field. 29 batches, about 725 starts.
 
-<p align="center"><img src="docs/img/ps5ns2/phase4-lanes.svg" width="100%" alt="Phase 4's lanes 0 to 9: what each lane tested and found, and every settings line in it"></p>
+<p align="center"><img src="docs/img/ps5ns2/phase4-lanes.svg" width="100%" alt="Phase 4's lanes 0 to 9, all closed: what each lane tested and found, and every settings line in it, with the lines whose test moved a number marked"></p>
 
-- **Done:**
-  - lanes 0 to 4 and lane 7: 144 of the 172 lines are explained;
-  - every quiet line taken out at once, handheld: still quiet, except the memory report thread, which was then confirmed
-    on its own;
-  - where a frame's time goes, read over the whole corpus: 2,012 runs, two independent reads that agree.
-- **Running now: lane 5, one line at a time.** Each of these lines is part of the shader store's name, so each needs a
-  store of its own, built and checked before its test, and is compared with a store built the same way with nothing
-  taken out.
-  - Quiet: `EDEN_STREAM_RING_MIB`, `EDEN_TC_SCRATCH_KEEP_MIB`, `EDEN_NX2_TRANSCODE_KEEP_MIB`, `EDEN_GMMU_SPARSE`.
-  - **Moved: `EDEN_PS5_LAZY_PRESENT`.** With it off, the big load at the end of the field takes about 10 s longer, and
-    free memory sits under 16 MiB two to four times as long. So it stays on.
-  - Next: `EDEN_VMA_BLOCK_MIB`, `EDEN_NX2_RESNAPSHOT` and `EDEN_NX2_DOWNLOAD_GUARDS` on 10 December;
-    `EDEN_UP_FRITCHII_GRHAND`, `EDEN_NX2_TRANSCODE_THREADS` and `EDEN_NX2_PIPELINE_WORKERS` on 11 December.
-- **Next:**
-  - every quiet line taken out at once, **docked** (14 December). Docked, the first try moved the field walk, so it is
-    split in two to find which half did it;
-  - the **memory-refusal fit**: waveydude's model of when the PS5 refuses the emulator's memory requests, run on the
-    alpha (16 December);
-  - a **measure-only build** that adds readers for the gaps the architecture review found.
-- **Phase 4 met, our side: about 20 December.** Some items ran off the control base and are being redone on it before
-  they count.
+- **Lines that carry something, so they stay on:**
+  - speed: thread placement (about 1.3 fps on the field walk) and the JIT's direct page table, with page reuse (about 1 fps);
+  - memory at the big load: the code-memory reserve, stale targets and the drain at an area change (about 180-200 MiB
+    of room each); JIT dispatch bits; lazy present and the pipeline workers (without them the load is slower and the
+    memory tighter);
+  - smoothness: the memory report thread (without it, a 215 ms frame in every window after the load);
+  - the two movie lines (a small move, kept as a pair) and the ten picture lines (without them the GPU is lost).
+- **Quiet:** most of the rest, each alone or as a group, and all of the quiet ones out at once, handheld and docked.
+- **Two candidates, measured, not adopted:**
+  - **park wait**, added to the control: **+3.3 fps** on the field walk (22.6 against 19.3), nothing worse, no crash;
+  - **waveydude's refusal fit**, on a test build: **graphics refusals 0** against 5-21, no failed images, no crash.
+
+  Each needs a picture check and docked play before it goes near the play settings.
 
 ### Phase 5: build the gate
 The gate is how a change to the shared base is judged: noise floors from identical controls, a permutation test, and
 four stages (stable, picture, fast, smooth). Floors exist for all five routes, cold and warm, and the scorer, the store
 checks and the memory readers are in. **Left:**
-- the picture stage. The flash counter is tested on the alpha, but it isn't in the shared base yet;
+- the picture stage: a 60 fps capture card on the runner, so every start has a video beside it (the card is on order);
 - an agreed definition of "live";
 - the first real change through the gate.
 
@@ -139,57 +148,62 @@ repeats, not a guess.
 - unattended starts on a runner;
 - the evaluation pipeline and its living report;
 - an architecture review: 14 rows, 7 candidate changes, each with what proves it and what kills it;
-- a measure-only instruments build (a186-gbb5).
+- the measure-only instruments build (a186-gbb5): **batch IN runs it on 16 December**, each instrument added alone
+  (memory maps on a clock, upload bytes, the GPU threads' own CPU time, a sampler, the flash counter);
+- **the bank skip on the control** (rules frozen 16 December, 18 starts the same day).
 
 **Left:**
 - capture in every start, and a flash counter everyone uses;
 - audio dropouts and input lag;
 - a hitch trace on the control;
-- frame-ahead with a narrow guard;
-- the memory-bank skip on the control.
+- frame-ahead with a narrow guard.
 
-## The timeline to alpha v2
+## The timeline
 
-**Alpha v2 is the first new release built under the regime**, for Ocarina of Time: candidate changes from the architecture review, each one
-through the gate and judged on all four numbers. Its order:
-1. **Phase 4 met.** Our side: about 20 December.
-2. **Phase 5: the gate live, and the freeze ends.** One stage and one decision left.
-3. **Phase 6 far enough to judge a change**, at minimum the hitch trace and a flash count on the control.
+**The next release for Ocarina of Time is the first one built under the regime**: candidate changes from the
+architecture review and phase 4 (park wait, the refusal fit), each one through the gate and judged on all four numbers.
+Its order:
+1. ~~Phase 4 met~~ **done, 15 December** (five days ahead of the 10 December estimate).
+2. **Phase 5: the gate live, and the freeze ends.** The picture stage waits for the capture card.
+3. **Phase 6 far enough to judge a change**: the instruments batch, the hitch trace and a flash count on the control.
 4. **The candidates, one at a time**, then a release.
 
-**Estimate (10 December): alpha v2 about the end of January 2027.** The range runs from about 20 January to
-mid-February.
+**Estimate (16 December): the release at about the end of January 2027,** unchanged from 10 December. The range runs
+from about 20 January to mid-February.
 
 ```mermaid
+%%{init: {'theme': 'dark'}}%%
 gantt
-    title The road to alpha v2 (estimated, 10 December 2026)
+    title The road to the next release (estimated, 16 December 2026)
     dateFormat YYYY-MM-DD
     axisFormat %d %b
     section Phases
-    Phase 4 met (lane 5, 9CF, RF)        :p4, 2026-12-10, 2026-12-20
-    Batch IN (instrument costs)          :in, 2026-12-20, 2026-12-23
-    Gate live + phase 6 minimum          :g, 2026-12-23, 2027-01-05
+    Phase 4 met                          :done, p4, 2026-12-10, 2026-12-15
+    Batch IN + bank skip                 :active, in, 2026-12-16, 2026-12-17
+    Phase 5 (gate live, picture stage)   :g5, 2026-12-21, 2026-12-23
+    Phase 6 minimum                      :g6, 2026-12-23, 2026-12-30
     section Candidates
-    Stable candidates S1′, S3, S2        :s, 2027-01-05, 2027-01-15
-    Fast candidates F1, then F2 or F3    :f, 2027-01-12, 2027-01-24
+    Stable candidates S1′, S3, S2        :s, 2027-01-04, 2027-01-15
+    Fast candidates, park wait, the fit  :f, 2027-01-12, 2027-01-24
     section Release
     Release check (routes, long play)    :r, 2027-01-24, 2027-01-31
-    Alpha v2 (estimate)                  :milestone, 2027-01-31, 0d
+    Release (estimate)                   :milestone, 2027-01-31, 0d
 ```
 
 | Step | When (estimated) | What it takes |
 |---|---|---|
-| Phase 4 met | about 20 Dec | lane 5's last sittings, the docked split, the refusal fit |
-| Batch IN | about 21-23 Dec | the instruments build: what each instrument costs, including the flash counter |
-| The gate live, phase 6's minimum | by about 5 Jan | "live" defined, a first change through the gate, a hitch trace and a flash count on the control |
-| Stable candidates (S1′, S3, S2) | about 5-15 Jan | per candidate: a build, its own shader store (about 4.5 h), one sitting (about 6 h) |
-| Fast candidates (F1's spike, then F2 or F3) | about 12-24 Jan | after IN and F1, as the candidate sheets order them |
+| Phase 4 met | **done, 15 Dec** | 27 of 27 verdicts |
+| Batch IN and the bank skip | 16 Dec | what each instrument costs, including the flash counter; the bank skip against the control |
+| Phase 5: the gate live | about 22 Dec | the capture card in, the picture stage, "live" defined, a first change through the gate |
+| Phase 6's minimum | about 29 Dec | a hitch trace and a flash count on the control |
+| Stable candidates (S1′, S3, S2) | about 4-15 Jan | per candidate: a build, its own shader store (about 4.5 h), one sitting (about 6 h) |
+| Fast candidates (F1's spike, park wait, the fit) | about 12-24 Jan | each after its picture check and docked play |
 | Release check | about 24-31 Jan | every route cold and warm against the floors, and long play sessions |
 
 **What it assumes:**
+- the capture card arrives before 21 December; if not, phase 5 moves with it;
 - the console runs most days through the holidays;
-- about half of the candidates pass the gate;
-- M1 (keeping pipelines through play) waits for the release after.
+- about half of the candidates pass the gate.
 
 **What moves it:**
 - a candidate that fails, or that fixes one number by worsening another;
@@ -198,7 +212,7 @@ gantt
 
 Phases 5 and 6 still end on conditions, not dates, so this estimate gets revised as each step is read.
 
-**After alpha v2:** Ocarina of Time on to a steady 30 fps, then round 2 (Pokopia, Orbitals, Donkey Kong Bananza).
+**After that release:** Ocarina of Time on to a steady 30 fps, then round 2 (Pokopia, Orbitals, Donkey Kong Bananza).
 
 ## What's here
 - `docs/MEASURING.md`, `docs/RUN-CONTRACT.md`: the measuring rules and what a run records.
@@ -207,9 +221,9 @@ Phases 5 and 6 still end on conditions, not dates, so this estimate gets revised
 - `runs/` and `index.csv`: every packed test run, about 3,700 of them.
 - `tools/stk/`: the shared scorer and the base check.
 - `tools/GrowingBlackBeans/local/`: the log toolkit, the steering tools, the batch kit and the runner tooling.
-- [Releases](https://github.com/GrowingBlackBeans/PS5S2/releases): our builds a186-gbb3/4/5 and t134-gbb10, with
+- [Releases](https://github.com/GrowingBlackBeans/PS5NS2/releases): our builds a186-gbb3/4/5 and t134-gbb10, with
   symbols.
-- [PS5S2-source](https://github.com/GrowingBlackBeans/PS5S2-source): the T-build source line and our build branches.
+- [PS5NS2-source](https://github.com/GrowingBlackBeans/PS5NS2-source): the T-build source line and our build branches.
 - [`PS5NS2.md`](PS5NS2.md): what this copy holds, and what was taken out and why.
 
 ## Credit

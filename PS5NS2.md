@@ -13,7 +13,7 @@ GPL-3.0 (`LICENSE`).
   - `docs/GrowingBlackBeans/builds/`: notes for our a186 and gbb10 builds;
   - `tools/GrowingBlackBeans/local/`: our copies of the log toolkit (eglog, stk), the steering tools, the control env,
     the phase 4 batch kit and its rules, and the runner copy with its batch tooling.
-- **The source:** a companion repository, `PS5S2-source`. It holds the T-build line (Vampinity/Eglantine-PS5-, GPL-3.0)
+- **The source:** a companion repository, `PS5NS2-source`. It holds the T-build line (Vampinity/Eglantine-PS5-, GPL-3.0)
   and our own build branches under `growingblackbeans/`. The emulator core is the `Eglantine` submodule, a pointer to
   its public repository.
 - **Releases:** our builds a186-gbb3, a186-gbb4, a186-gbb5 and t134-gbb10, each with its symbols.
