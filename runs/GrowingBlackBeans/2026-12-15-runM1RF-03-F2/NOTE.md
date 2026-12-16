@@ -1,0 +1,8 @@
+# runM1RF-03-F2, batch RF start 3 of 16: f: the refusal fit on, EDEN_UP_PACK_REFUSAL_FIT=1 and EDEN_UP_PACK_SPARE_BLOCKS=2 added (2026-12-15)
+
+- Batch RF, waveydude's refusal fit and its 2 spare blocks added (f), against the control (C), both on a186-gbb4 and its own title-built store rf (a186-gbb4 01.219.930: the alpha T186's source plus waveydude's refusal-fit port, off unless set; an allowed test build, base PS5 13.60, handheld 1x, warm field route c4fada64155f, from the store rf, rules c113136e4712 in docs/GrowingBlackBeans/batch-rf-rules/). Run on the runner (Vampinity's PR 38 at 31ace18), one sitting (15 Dec, 18:45-21:40), with the whole cache restored before every start. The read is in docs/GrowingBlackBeans/batch-rf-read-2026-12-15.md.
+- Boot from its own store rf: prep_b7b2dd9e reused, 80,770 known, 0 left, 1 record read (1 own), Total Pipeline Count 1, as its proof start; settings as written. Script done; the log was cut at the close (the scorer reads end_kind log_cut); every window closes before the cut, so the numbers are complete.
+- Field state normal (state-check: median ring words a frame 90-140 s 134k).
+- Whole-cache restore before this start: copy rf (made 2026-12-15 17:53:28), 22 files, 2.0 GiB, 171 s, at 2026-12-15 19:11:14 (the runner's clock); read back 18 + 13 files; user-cache digest 3012fc1a6e15, cache digest 9ff2ab69fc66 (the same in every start from this copy).
+- VMA dumps left on the console: 0.
+- Graphics refusals to script_end 0; largest block at the black 1,179 MiB; 60 s under 16 MiB; worst frame after the black 1,223 ms; load 18.1 s; field walk 19.14 fps; distinct failed shapes 0.

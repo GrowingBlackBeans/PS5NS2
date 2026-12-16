@@ -1,0 +1,19 @@
+{
+  "run_id": "runM1RF-01-C1",
+  "control": true,
+  "intended_cache": "warm",
+  "route": "field-to-past-field.txt",
+  "route_sha1_12": "c4fada64155f",
+  "build": {
+    "tag": "a186-gbb4",
+    "note": "a test build, 01.219.930, installed for this batch only"
+  },
+  "firmware": "13.60",
+  "console": "base PS5, handheld, 1x",
+  "env_from": "env-control/env.txt: the script line changed",
+  "intent": "Phase 4 M1B-F batch RF: control, interleaved, whole cache restored first.",
+  "batch": "M1 batch RF",
+  "batch_position": 1,
+  "rules_sha1_12": "c113136e4712",
+  "cache_copy": "rf (this arm's own store, BATCH-RF-RULES.md)"
+}
