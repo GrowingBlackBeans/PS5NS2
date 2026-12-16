@@ -84,8 +84,9 @@ identifies a player is ever written to a log**: user numbers, PSN and profile na
 labels, servers, accounts, secrets, typed text and device ids. Code that reads such a value registers it, and every
 log line is checked against the register before it is written.
 - **Built and tested (16 December):** the privacy layer on the alpha's own source, in a test build. Two canary starts
-  on our console, with made-up names planted in a game folder and a network share, wrote **0 hits in 98 log files**;
-  the logs show the values replaced, not just missing. Its cost against the alpha is being measured.
+  on our console, with a made-up network share, wrote **0 hits in 98 log files**; the logs show the share's address,
+  the PS5 user number and the user name replaced, not just missing. A made-up game folder is next. Its cost against
+  the alpha is being measured.
 - **Next:** the log upload itself, the setting to turn it off, and a first-launch notice that says it is on. Designed;
   built after phase 6.
 
