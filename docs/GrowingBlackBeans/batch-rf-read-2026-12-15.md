@@ -20,6 +20,8 @@ store `rf` before every start.
   (`prep_b7b2dd9e`, 80,770 known, 0 left) and completed. These four starts are not packed: they build and prove the
   store, they aren't counted.
 - **16 of 16 back,** every one `script done`. None FAST, no crashes.
+- **8 of 8 controls eligible.** C2's log was cut at the close, after the window, so the scorer marks it not eligible;
+  it counts (amendment 2, as in RT and PT).
 - **Base check (MEASURING §1a): 16 of 16 on the control's base,** with a186-gbb4 named as an allowed test build (the
   only allowance; f as the control base plus its two lines).
 - **Proof the arm took:** heap.log's echo of the fit's line in every f start and in no control;
@@ -43,8 +45,9 @@ isn't called.
 
 ## What the zero means
 The driver still refuses first requests in the fit starts: 14-40 `EDEN_UP_PACK_REFUSAL_FIT source=radv` lines a start,
-214 in all. Every one ended `stop=target_reached`: the fit packed what was asked (typically 8 MiB asked, 8-9 MiB freed,
-in 7-25 ms) and the image got its memory. In the controls the old pack-on-refusal asks for 64 MiB, sometimes frees
+214 in all. Every one ended `stop=target_reached`: the fit packed what was asked (typically 8 MiB asked, 8-9 MiB freed;
+a median of about 36 ms, the middle half 21-57 ms, up to 278 ms) and the image got its memory. In 6 of the 214 the driver
+still said no memory after the fit's pack and a second 64 MiB pack followed before the image got it. In the controls the old pack-on-refusal asks for 64 MiB, sometimes frees
 nothing, and the image is refused (`EDEN_GRAPHICS_MEMORY ... found no memory`). So "0 refusals" counts images that got
 memory, not log lines that went missing. That is what the rules expected: the fit changes what each refusal packs, not
 whether the driver refuses.
